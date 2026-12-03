@@ -226,11 +226,26 @@ document.addEventListener("DOMContentLoaded", function () {
     var input = form.querySelector('input[type="search"]');
     var container = form.closest(".page-main").querySelector(".collection-grid");
     var originalCards = Array.from(container.children);
+    var categoryLabels = {
+      "soft-living": "Soft living",
+      "home-comforts": "Home comforts",
+      "little-rituals": "Little rituals"
+    };
+    var requestedCategory = new URLSearchParams(window.location.search).get("category");
+    var category = Object.prototype.hasOwnProperty.call(categoryLabels, requestedCategory) ? requestedCategory : "";
+    if (category) {
+      var pageMain = form.closest(".page-main");
+      pageMain.querySelector(".collection-intro h1").textContent = categoryLabels[category];
+      pageMain.querySelector(".breadcrumbs span:last-child").textContent = categoryLabels[category];
+      document.title = categoryLabels[category] + " | BuggyMart";
+    }
 
     var filterCards = function () {
       var query = input.value.trim().toLowerCase();
       originalCards.forEach(function (card) {
-        card.hidden = query !== "" && !card.textContent.toLowerCase().includes(query);
+        var matchesCategory = !category || card.dataset.category === category;
+        var matchesQuery = query === "" || card.textContent.toLowerCase().includes(query);
+        card.hidden = !matchesCategory || !matchesQuery;
       });
       var count = document.querySelector(".collection-toolbar > span");
       if (count) {
@@ -239,6 +254,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     };
 
+    filterCards();
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       filterCards();
