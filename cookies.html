@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cookie Notice and Browser Storage | BuggyMart</title>
+  <meta name="description" content="Learn about browser storage on BuggyMart. This static demonstration uses local storage for the sample shopping bag and to remember this notice.">
+  <link rel="canonical" href="https://buggyshop.vercel.app/cookies.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.svg" sizes="32x32" type="image/svg+xml">
+  <link rel="icon" href="favicon.svg" sizes="192x192" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="favicon.svg">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="announcement">Complimentary delivery on orders over $75 <span>—</span> Shop the edit</div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="BuggyMart home"><span class="brand-mark">b.</span> Buggy<span>Mart</span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="products.html">Shop</a><a href="product.html">Featured</a><a href="contact.html">Contact</a></nav>
+    <div class="header-actions"><a href="account.html">Account</a><a class="cart-link" href="cart.html">Bag <span class="cart-count" data-cart-count>0</span></a></div>
+  </header>
+  <main id="main-content" class="page-main policy-page">
+    <div class="breadcrumbs"><a href="index.html">Home</a><span>/</span><span>Cookies</span></div>
+    <h1>Cookie and storage notice</h1>
+    <p>This demonstration site does not use advertising or analytics cookies. It uses browser local storage to remember the example bag quantity and whether you dismissed this notice.</p>
+    <h2>Manage local storage</h2>
+    <p>You can clear this site's local storage from your browser settings at any time. Doing so resets the sample bag and shows this notice again.</p>
+    <h2>Third-party assets</h2>
+    <p>Images and fonts may be requested from Unsplash and Google Fonts. These services may process standard connection information under their own policies.</p>
+  </main>
+  <footer class="site-footer"><div class="footer-bottom"><span>© 2025 BuggyMart. All Rights Reserved. Made for the everyday.</span><span>Made with <a href="https://mengo.si" target="_blank" rel="noopener noreferrer">Mengo.si</a></span></div></footer>
+  <div class="cookie-notice" data-cookie-notice hidden role="region" aria-label="Cookie notice"><p>This demo uses local storage for your bag and this notice preference. No advertising cookies are used.</p><button class="button button-dark" type="button" data-cookie-accept>Got it</button></div>
+  <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top">↑</button>
+</body>
+</html>

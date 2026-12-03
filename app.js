@@ -1,4 +1,127 @@
 document.addEventListener("DOMContentLoaded", function () {
+  var cookieNotice = document.querySelector("[data-cookie-notice]");
+  var cookieAccept = document.querySelector("[data-cookie-accept]");
+  if (cookieNotice && cookieAccept) {
+    cookieNotice.hidden = window.localStorage.getItem("buggymart-cookie-notice") === "dismissed";
+    cookieAccept.addEventListener("click", function () {
+      window.localStorage.setItem("buggymart-cookie-notice", "dismissed");
+      cookieNotice.hidden = true;
+    });
+  }
+
+  var backToTop = document.querySelector("[data-back-to-top]");
+  if (backToTop) {
+    var updateBackToTop = function () {
+      backToTop.hidden = window.scrollY < 300;
+    };
+    updateBackToTop();
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  document.querySelectorAll("form").forEach(function (form) {
+    form.addEventListener("submit", function (event) {
+      var honeypot = form.querySelector('[name="website"]');
+      if (honeypot && honeypot.value.trim() !== "") {
+        event.preventDefault();
+      }
+    });
+  });
+
+  var productCatalog = {
+    "linen-throw": {
+      name: "The Sunday Linen Throw",
+      price: "$88",
+      description: "A lovely layer for slow mornings and cool evenings. Woven from breathable European flax linen that only gets softer with time.",
+      image: "images/european-linen-throw.jpg",
+      gallery: ["images/european-linen-throw.jpg", "images/naturally-lit-home.jpg", "images/sunlit-living-room.jpg"],
+      alt: "The Sunday Linen Throw in a softly styled living room",
+      care: "100% European flax linen. Machine wash cold on a gentle cycle and line dry for best results.",
+      hasColours: true
+    },
+    "slow-morning-candle": {
+      name: "Slow Morning Candle",
+      price: "$34",
+      description: "A hand-poured candle in a ceramic vessel, with a warm cedar and fig scent and an approximately 40-hour burn time.",
+      image: "images/hand-poured-candle.jpg",
+      gallery: ["images/hand-poured-candle.jpg", "images/naturally-lit-home.jpg", "images/everyday-home-details.jpg"],
+      alt: "Slow Morning Candle in its ceramic vessel",
+      care: "Trim the wick before lighting. Keep away from drafts and never leave a burning candle unattended.",
+      hasColours: false
+    },
+    "everyday-ceramic-mug": {
+      name: "Everyday Ceramic Mug",
+      price: "$28",
+      description: "A handmade stoneware mug in a soft chalk finish, designed for the everyday cup of tea or coffee.",
+      image: "images/handmade-ceramics.jpg",
+      gallery: ["images/handmade-ceramics.jpg", "images/everyday-home-details.jpg", "images/naturally-lit-home.jpg"],
+      alt: "Handmade Everyday Ceramic Mug",
+      care: "Handmade stoneware. Wash gently and avoid sudden temperature changes.",
+      hasColours: false
+    },
+    "cotton-pillowcase": {
+      name: "Cloud Cotton Pillowcase",
+      price: "$42",
+      description: "A soft, natural pillowcase in organic cotton, selected to bring a simple, comfortable layer to your bedroom.",
+      image: "images/soft-cotton-bedroom.jpg",
+      gallery: ["images/soft-cotton-bedroom.jpg", "images/sunlit-living-room.jpg", "images/naturally-lit-home.jpg"],
+      alt: "Cloud Cotton Pillowcase on a softly made bed",
+      care: "Organic cotton. Follow the care label and wash with similar colours.",
+      hasColours: false
+    },
+    "room-mist": {
+      name: "Sunday Room Mist",
+      price: "$26",
+      description: "A 100 ml home fragrance with hinoki and green tea notes, made for a quick refresh of your everyday space.",
+      image: "images/everyday-home-details.jpg",
+      gallery: ["images/everyday-home-details.jpg", "images/naturally-lit-home.jpg", "images/sunlit-living-room.jpg"],
+      alt: "Sunday Room Mist in a thoughtfully styled home",
+      care: "Use as directed and avoid contact with eyes and delicate surfaces.",
+      hasColours: false
+    },
+    "ceramic-catchall": {
+      name: "Little Things Catchall",
+      price: "$32",
+      description: "A hand-finished ceramic dish for keeping small everyday essentials together on a bedside table or entry shelf.",
+      image: "images/handmade-ceramics.jpg",
+      gallery: ["images/handmade-ceramics.jpg", "images/everyday-home-details.jpg", "images/naturally-lit-home.jpg"],
+      alt: "Handcrafted ceramic catchall dish",
+      care: "Hand-finished ceramic. Wipe with a soft damp cloth.",
+      hasColours: false
+    }
+  };
+  var selectedProductId = new URLSearchParams(window.location.search).get("item");
+  var selectedProduct = selectedProductId && productCatalog[selectedProductId];
+  if (selectedProduct) {
+    document.title = selectedProduct.name + " | BuggyMart Home";
+    document.querySelector(".detail-copy h1").textContent = selectedProduct.name;
+    document.querySelector(".detail-price").firstChild.nodeValue = selectedProduct.price + " ";
+    document.querySelector(".detail-price span").textContent = "Prices are for demonstration only";
+    document.querySelector(".detail-description").textContent = selectedProduct.description;
+    document.querySelector(".breadcrumbs span:last-child").textContent = selectedProduct.name;
+    document.querySelector(".detail-main-image img").src = selectedProduct.image;
+    document.querySelector(".detail-main-image img").alt = selectedProduct.alt;
+    document.querySelectorAll(".detail-thumbnails img").forEach(function (image, index) {
+      image.src = selectedProduct.gallery[index];
+      image.alt = selectedProduct.alt;
+    });
+    document.querySelector(".detail-copy details p").textContent = selectedProduct.care;
+    document.querySelectorAll(".detail-copy details p")[1].textContent = "This is a demonstration storefront. No orders or returns can be processed.";
+    document.querySelector(".option-label").hidden = !selectedProduct.hasColours;
+    document.querySelector(".swatches").hidden = !selectedProduct.hasColours;
+    document.querySelector('meta[name="description"]').content = "See the " + selectedProduct.name + " in the BuggyMart home collection, with product details, materials and care notes. This page is a static demo, not a live shop.";
+    document.querySelector('meta[property="og:title"]').content = selectedProduct.name + " | BuggyMart";
+    document.querySelector('meta[property="og:description"]').content = selectedProduct.description;
+    document.querySelector('meta[property="og:image"]').content = "https://buggyshop.vercel.app/" + selectedProduct.image;
+    document.querySelector('meta[property="og:url"]').content = "https://buggyshop.vercel.app/product.html?item=" + encodeURIComponent(selectedProductId);
+    document.querySelector('meta[name="twitter:title"]').content = selectedProduct.name + " | BuggyMart";
+    document.querySelector('meta[name="twitter:description"]').content = selectedProduct.description;
+    document.querySelector('meta[name="twitter:image"]').content = "https://buggyshop.vercel.app/" + selectedProduct.image;
+    document.querySelector('link[rel="canonical"]').href = "https://buggyshop.vercel.app/product.html?item=" + encodeURIComponent(selectedProductId);
+  }
+
   var countNodes = document.querySelectorAll("[data-cart-count]");
   var storedCartCount = window.localStorage.getItem("buggymart-cart-count");
   var cartCount = storedCartCount === null ? 1 : Number(storedCartCount);
@@ -82,8 +205,8 @@ document.addEventListener("DOMContentLoaded", function () {
       document.querySelectorAll("[data-tab]").forEach(function (tab) { tab.classList.remove("active"); });
       button.classList.add("active");
       var registering = button.dataset.tab === "register";
-      document.querySelector("[data-account-submit]").textContent = registering ? "Create account" : "Sign in";
-      document.querySelector(".account-subtitle").textContent = registering ? "A few details and you're part of the family." : "Sign in to find your saved favorites and order details.";
+      document.querySelector("[data-account-submit]").textContent = registering ? "Create account" : "Sign In";
+      document.querySelector(".account-subtitle").textContent = registering ? "A few details and you're part of the family." : "Sign in to find your saved favourites and order details.";
     });
   });
 
