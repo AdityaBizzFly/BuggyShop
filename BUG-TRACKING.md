@@ -4,10 +4,10 @@ BuggyMart is a static QA demo. The entries below are intentional demo limitation
 
 | Bug ID | Bug title | Page/URL | Expected behavior | Actual behavior | Testing category | Visible to automated crawlers |
 |---|---|---|---|---|---|---|
-| BM-03 | Search does not search | `products.html` | Submitting a query should return or filter matching products. | Submission is prevented and the displayed products remain unchanged. | Functional | Yes, if the crawler interacts with search |
-| BM-04 | Add to bag does not update cart | `product.html` | Adding a product should update the cart contents and bag count. | The button has no cart action; the bag and cart contents do not change. | Functional / e-commerce | Yes, if the crawler clicks the button |
-| BM-12 | Delayed product image | `product.html` | Product detail imagery should appear without an artificial wait. | The main product image source is removed on load and restored after 1.8 seconds. | Performance / visual | Yes, if load timing is observed |
-| BM-13 | Broken internal navigation link | Homepage footer → “Track an order” | Internal navigation should lead to a valid page. | The link targets `order-status.html`, which is not included. | Navigation / functional | Yes |
+| BM-03 | Search does not search | `products.html` | Submitting a query should return or filter matching products. | Resolved: search now filters products and updates the result count. | Functional | Yes, if the crawler interacts with search |
+| BM-04 | Add to bag does not update cart | `product.html` | Adding a product should update the cart contents and bag count. | Resolved: Add to bag updates local cart state and bag count. | Functional / e-commerce | Yes, if the crawler clicks the button |
+| BM-12 | Delayed product image | `product.html` | Product detail imagery should appear without an artificial wait. | Resolved: the main product image loads immediately and uses WebP. | Performance / visual | Yes, if load timing is observed |
+| BM-13 | Broken internal navigation link | Homepage footer → “Track an order” | Internal navigation should lead to a valid page. | Resolved: the broken link was replaced with the existing `returns.html` page. | Navigation / functional | Yes |
 
 ## Running locally
 

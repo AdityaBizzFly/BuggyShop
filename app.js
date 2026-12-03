@@ -35,8 +35,8 @@ document.addEventListener("DOMContentLoaded", function () {
       name: "The Sunday Linen Throw",
       price: "$88",
       description: "A lovely layer for slow mornings and cool evenings. Woven from breathable European flax linen that only gets softer with time.",
-      image: "images/european-linen-throw.jpg",
-      gallery: ["images/european-linen-throw.jpg", "images/naturally-lit-home.jpg", "images/sunlit-living-room.jpg"],
+      image: "images/european-linen-throw.webp",
+      gallery: ["images/european-linen-throw.webp", "images/naturally-lit-home.webp", "images/sunlit-living-room.webp"],
       alt: "The Sunday Linen Throw in a softly styled living room",
       care: "100% European flax linen. Machine wash cold on a gentle cycle and line dry for best results.",
       hasColours: true
@@ -45,8 +45,8 @@ document.addEventListener("DOMContentLoaded", function () {
       name: "Slow Morning Candle",
       price: "$34",
       description: "A hand-poured candle in a ceramic vessel, with a warm cedar and fig scent and an approximately 40-hour burn time.",
-      image: "images/hand-poured-candle.jpg",
-      gallery: ["images/hand-poured-candle.jpg", "images/naturally-lit-home.jpg", "images/everyday-home-details.jpg"],
+      image: "images/hand-poured-candle.webp",
+      gallery: ["images/hand-poured-candle.webp", "images/naturally-lit-home.webp", "images/everyday-home-details.webp"],
       alt: "Slow Morning Candle in its ceramic vessel",
       care: "Trim the wick before lighting. Keep away from drafts and never leave a burning candle unattended.",
       hasColours: false
@@ -55,8 +55,8 @@ document.addEventListener("DOMContentLoaded", function () {
       name: "Everyday Ceramic Mug",
       price: "$28",
       description: "A handmade stoneware mug in a soft chalk finish, designed for the everyday cup of tea or coffee.",
-      image: "images/handmade-ceramics.jpg",
-      gallery: ["images/handmade-ceramics.jpg", "images/everyday-home-details.jpg", "images/naturally-lit-home.jpg"],
+      image: "images/handmade-ceramics.webp",
+      gallery: ["images/handmade-ceramics.webp", "images/everyday-home-details.webp", "images/naturally-lit-home.webp"],
       alt: "Handmade Everyday Ceramic Mug",
       care: "Handmade stoneware. Wash gently and avoid sudden temperature changes.",
       hasColours: false
@@ -65,8 +65,8 @@ document.addEventListener("DOMContentLoaded", function () {
       name: "Cloud Cotton Pillowcase",
       price: "$42",
       description: "A soft, natural pillowcase in organic cotton, selected to bring a simple, comfortable layer to your bedroom.",
-      image: "images/soft-cotton-bedroom.jpg",
-      gallery: ["images/soft-cotton-bedroom.jpg", "images/sunlit-living-room.jpg", "images/naturally-lit-home.jpg"],
+      image: "images/soft-cotton-bedroom.webp",
+      gallery: ["images/soft-cotton-bedroom.webp", "images/sunlit-living-room.webp", "images/naturally-lit-home.webp"],
       alt: "Cloud Cotton Pillowcase on a softly made bed",
       care: "Organic cotton. Follow the care label and wash with similar colours.",
       hasColours: false
@@ -75,8 +75,8 @@ document.addEventListener("DOMContentLoaded", function () {
       name: "Sunday Room Mist",
       price: "$26",
       description: "A 100 ml home fragrance with hinoki and green tea notes, made for a quick refresh of your everyday space.",
-      image: "images/everyday-home-details.jpg",
-      gallery: ["images/everyday-home-details.jpg", "images/naturally-lit-home.jpg", "images/sunlit-living-room.jpg"],
+      image: "images/everyday-home-details.webp",
+      gallery: ["images/everyday-home-details.webp", "images/naturally-lit-home.webp", "images/sunlit-living-room.webp"],
       alt: "Sunday Room Mist in a thoughtfully styled home",
       care: "Use as directed and avoid contact with eyes and delicate surfaces.",
       hasColours: false
@@ -85,8 +85,8 @@ document.addEventListener("DOMContentLoaded", function () {
       name: "Little Things Catchall",
       price: "$32",
       description: "A hand-finished ceramic dish for keeping small everyday essentials together on a bedside table or entry shelf.",
-      image: "images/handmade-ceramics.jpg",
-      gallery: ["images/handmade-ceramics.jpg", "images/everyday-home-details.jpg", "images/naturally-lit-home.jpg"],
+      image: "images/handmade-ceramics.webp",
+      gallery: ["images/handmade-ceramics.webp", "images/everyday-home-details.webp", "images/naturally-lit-home.webp"],
       alt: "Handcrafted ceramic catchall dish",
       care: "Hand-finished ceramic. Wipe with a soft damp cloth.",
       hasColours: false
@@ -223,9 +223,27 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   document.querySelectorAll(".search-form").forEach(function (form) {
+    var input = form.querySelector('input[type="search"]');
+    var container = form.closest(".page-main").querySelector(".collection-grid");
+    var originalCards = Array.from(container.children);
+
+    var filterCards = function () {
+      var query = input.value.trim().toLowerCase();
+      originalCards.forEach(function (card) {
+        card.hidden = query !== "" && !card.textContent.toLowerCase().includes(query);
+      });
+      var count = document.querySelector(".collection-toolbar > span");
+      if (count) {
+        var matches = originalCards.filter(function (card) { return !card.hidden; }).length;
+        count.textContent = "Showing " + matches + (matches === 1 ? " lovely thing" : " lovely things");
+      }
+    };
+
     form.addEventListener("submit", function (event) {
       event.preventDefault();
+      filterCards();
     });
+    input.addEventListener("input", filterCards);
   });
 
   document.querySelectorAll(".sort-label select").forEach(function (select) {
@@ -254,11 +272,17 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  document.querySelectorAll("[data-delayed-image] img").forEach(function (image) {
-    var imageUrl = image.src;
-    image.removeAttribute("src");
-    window.setTimeout(function () {
-      image.src = imageUrl;
-    }, 1800);
+  document.querySelectorAll("[data-add-to-cart]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var quantity = Number(window.localStorage.getItem("buggymart-cart-count"));
+      if (!Number.isInteger(quantity) || quantity < 0) {
+        quantity = 0;
+      }
+      var selectedQuantity = Number(document.querySelector("[data-quantity-value]").textContent);
+      quantity += selectedQuantity > 0 ? selectedQuantity : 1;
+      window.localStorage.setItem("buggymart-cart-count", String(quantity));
+      countNodes.forEach(function (node) { node.textContent = String(quantity); });
+      button.textContent = "Added to bag";
+    });
   });
 });

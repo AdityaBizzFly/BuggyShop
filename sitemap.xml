@@ -1,17 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://buggyshop.vercel.app/</loc></url>
-  <url><loc>https://buggyshop.vercel.app/products.html</loc></url>
-  <url><loc>https://buggyshop.vercel.app/product.html</loc></url>
-  <url><loc>https://buggyshop.vercel.app/product.html?item=linen-throw</loc></url>
-  <url><loc>https://buggyshop.vercel.app/product.html?item=slow-morning-candle</loc></url>
-  <url><loc>https://buggyshop.vercel.app/product.html?item=everyday-ceramic-mug</loc></url>
-  <url><loc>https://buggyshop.vercel.app/product.html?item=cotton-pillowcase</loc></url>
-  <url><loc>https://buggyshop.vercel.app/product.html?item=room-mist</loc></url>
-  <url><loc>https://buggyshop.vercel.app/product.html?item=ceramic-catchall</loc></url>
-  <url><loc>https://buggyshop.vercel.app/contact.html</loc></url>
-  <url><loc>https://buggyshop.vercel.app/privacy.html</loc></url>
-  <url><loc>https://buggyshop.vercel.app/terms.html</loc></url>
-  <url><loc>https://buggyshop.vercel.app/cookies.html</loc></url>
-  <url><loc>https://buggyshop.vercel.app/returns.html</loc></url>
+  <url><loc>https://buggyshop.vercel.app/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://buggyshop.vercel.app/index.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://buggyshop.vercel.app/products.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://buggyshop.vercel.app/product.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://buggyshop.vercel.app/product.html?item=linen-throw</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://buggyshop.vercel.app/product.html?item=slow-morning-candle</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://buggyshop.vercel.app/product.html?item=everyday-ceramic-mug</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://buggyshop.vercel.app/product.html?item=cotton-pillowcase</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://buggyshop.vercel.app/product.html?item=room-mist</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://buggyshop.vercel.app/product.html?item=ceramic-catchall</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://buggyshop.vercel.app/contact.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://buggyshop.vercel.app/account.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://buggyshop.vercel.app/cart.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://buggyshop.vercel.app/privacy.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://buggyshop.vercel.app/terms.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://buggyshop.vercel.app/cookies.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://buggyshop.vercel.app/returns.html</loc><lastmod>2026-12-03</lastmod></url>
 </urlset>
