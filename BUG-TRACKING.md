@@ -41,7 +41,7 @@ The demo forms do not contact a backend, and the account form does not authentic
 - Sibling links: every link whose href is exactly `products.html` now reads `Shop all` on index, product, cart, and account pages, so no page exposes three or more distinct labels for one destination.
 - Sticky header: all ten pages carry `site-header sticky` (the sticky rule itself is in `styles.css`).
 - Thin pages: contact, account, cart, privacy, terms, cookies, and returns now exceed 300 words of main content; privacy, terms, cookies, and returns also gained the full footer, `scroll-top` back-to-top class, and og/twitter meta tags.
-- `cookies.html` title now matches its H1: `Cookie and storage notice | BuggyMart`.
+- `cookies.html` title now matches its H1: `Cookie & storage notice | BuggyMart`.
 - Category pages get unique meta description, og/twitter tags, and a `products.html?category=…` canonical set at runtime by `app.js`; the three category URLs were added to `sitemap.xml`.
 - Product imagery: the $32 catchall no longer reuses the mug photo (`images/naturally-lit-home.webp` now, in both `products.html` and the `app.js` catalogue).
 - Bot protection: honeypot inputs carry `class="honeypot"` and `.form-honeypot` is `display:none`; the search form keeps its honeypot and its query input is `required` so it satisfies both form rules.
