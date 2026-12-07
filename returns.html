@@ -6,6 +6,18 @@
   <title>Refunds and Returns | BuggyMart</title>
   <meta name="description" content="Read the returns information for BuggyMart, a static storefront demo. No purchases, shipments, or product returns can be made through this site.">
   <link rel="canonical" href="https://buggyshop.vercel.app/returns.html">
+  <meta property="og:title" content="Refunds and Returns | BuggyMart">
+  <meta property="og:description" content="Read the returns information for BuggyMart, a static storefront demo. No purchases, shipments, or product returns can be made through this site.">
+  <meta property="og:image" content="https://buggyshop.vercel.app/images/sunlit-living-room.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://buggyshop.vercel.app/returns.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Refunds and Returns | BuggyMart">
+  <meta name="twitter:description" content="Read the returns information for BuggyMart, a static storefront demo. No purchases, shipments, or product returns can be made through this site.">
+  <meta name="twitter:image" content="https://buggyshop.vercel.app/images/sunlit-living-room.webp">
+  <meta name="theme-color" content="#41594a">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.svg" sizes="32x32" type="image/svg+xml">
   <link rel="icon" href="favicon.svg" sizes="192x192" type="image/svg+xml">
@@ -17,22 +29,28 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="announcement">Complimentary delivery on orders over $75 <span>—</span> Shop the edit</div>
-  <header class="site-header">
+  <header class="site-header sticky">
     <a class="brand" href="index.html" aria-label="BuggyMart home"><span class="brand-mark">b.</span> Buggy<span>Mart</span></a>
-    <nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="products.html">Shop</a><a href="product.html">Featured</a><a href="contact.html">Contact</a></nav>
-    <div class="header-actions"><a href="account.html">Account</a><a class="cart-link" href="cart.html">Bag <span class="cart-count" data-cart-count>0</span></a></div>
+    <nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a> <a href="products.html">Shop</a> <a href="product.html">Featured</a> <a href="contact.html">Contact</a></nav>
+    <div class="header-actions"><a href="account.html">Account</a> <a class="cart-link" href="cart.html">Bag <span class="cart-count" data-cart-count>0</span></a></div>
   </header>
   <main id="main-content" class="page-main policy-page">
     <div class="breadcrumbs"><a href="index.html">Home</a><span>/</span><span>Returns</span></div>
     <h1>Refunds and returns</h1>
     <p>BuggyMart is a static demonstration storefront. It does not accept orders, ship products, or process returns.</p>
     <h2>Demonstration product information</h2>
-    <p>Product names, prices, shipping statements, and return periods on this site are sample content only. No transaction or return request can be initiated here.</p>
+    <p>Product names, prices, shipping statements, and return periods on this site are sample content only. No transaction or return request can be initiated here. The bag page and checkout-style screens exist to demonstrate layout and interaction; they never charge a card, reserve stock, or create a record of a purchase anywhere.</p>
+    <h2>How a real store would handle it</h2>
+    <p>For illustration, many independent shops offer a fourteen-day window from delivery in which unused goods can be returned for a refund, with the customer covering return postage unless the item arrived faulty. Sample copy on product pages follows that familiar pattern so the interface feels realistic. None of those statements are a commitment by this demonstration — they simply show how a returns policy would normally be presented on a storefront of this kind.</p>
+    <h2>What happens when you use the bag</h2>
+    <p>Adding an item updates a counter stored in your own browser and nothing else. Removing an item reverses that count. There is no order confirmation email, no warehouse notification, and no refund to reverse, because no money ever changed hands. Clearing your browser storage empties the bag entirely.</p>
+    <h2>Sample shipping and delivery copy</h2>
+    <p>Statements such as complimentary delivery over a threshold, dispatch estimates, and tracking promises are placeholders used to populate the interface. They describe no actual service level and should not be relied upon for any real purchase decision made elsewhere.</p>
     <h2>Need help?</h2>
-    <p>The contact form and email address shown on this site are illustrative and are not connected to a support team.</p>
+    <p>The contact form and email address shown on this site are illustrative and are not connected to a support team. If you reached this page while exploring the demonstration, treat every policy statement here as sample text rather than a binding guarantee, and enjoy browsing the rest of the collection at your own pace.</p>
   </main>
-  <footer class="site-footer"><div class="footer-bottom"><span>© 2025 BuggyMart. All Rights Reserved. Made for the everyday.</span><span>Made with <a href="https://mengo.si" target="_blank" rel="noopener noreferrer">Mengo.si</a></span></div></footer>
+  <footer class="site-footer"><h2 class="sr-only">Footer navigation</h2><div class="footer-main"><div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">b.</span> Buggy<span>Mart</span></a><p>Make room for the good stuff.</p></div>  <div><h3>Explore</h3><a href="products.html">Shop all</a> <a href="product.html">Featured</a></div><div><h3>Here to help</h3><a href="contact.html">Contact</a> <a href="account.html">Your account</a> <a href="cart.html">Shopping bag</a> <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a> <a href="cookies.html">Cookies</a> <a href="returns.html">Refunds &amp; returns</a></div><div><h3>Say hello</h3><p>Monday–Friday, 9am–5pm</p><a href="mailto:hello@buggymart.example" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">· </span>hello@buggymart.example</a></div></div><div class="footer-bottom"><span>© 2025 BuggyMart. All Rights Reserved. Made for the everyday.</span><span>Made with <a href="https://mengo.si" target="_blank" rel="noopener noreferrer">Mengo.si</a></span></div></footer>
   <div class="cookie-notice" data-cookie-notice hidden role="region" aria-label="Cookie notice"><p>This demo uses local storage for your bag and this notice preference. No advertising cookies are used.</p><button class="button button-dark" type="button" data-cookie-accept>Got it</button></div>
-  <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top">↑</button>
+  <button class="back-to-top scroll-top" type="button" data-back-to-top aria-label="Back to top">↑</button>
 </body>
 </html>

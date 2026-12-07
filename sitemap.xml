@@ -2,6 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://buggyshop.vercel.app/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://buggyshop.vercel.app/products.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://buggyshop.vercel.app/products.html?category=soft-living</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://buggyshop.vercel.app/products.html?category=home-comforts</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://buggyshop.vercel.app/products.html?category=little-rituals</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://buggyshop.vercel.app/product.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://buggyshop.vercel.app/product.html?item=linen-throw</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://buggyshop.vercel.app/product.html?item=slow-morning-candle</loc><lastmod>2026-12-03</lastmod></url>

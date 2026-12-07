@@ -6,6 +6,18 @@
   <title>Privacy Policy and Data Use | BuggyMart</title>
   <meta name="description" content="Read how this BuggyMart demonstration site handles information, browser storage, and external services. This static demo does not process orders.">
   <link rel="canonical" href="https://buggyshop.vercel.app/privacy.html">
+  <meta property="og:title" content="Privacy Policy | BuggyMart">
+  <meta property="og:description" content="Read how this BuggyMart demonstration site handles information, browser storage, and external services. This static demo does not process orders.">
+  <meta property="og:image" content="https://buggyshop.vercel.app/images/sunlit-living-room.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://buggyshop.vercel.app/privacy.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privacy Policy | BuggyMart">
+  <meta name="twitter:description" content="Read how this BuggyMart demonstration site handles information, browser storage, and external services. This static demo does not process orders.">
+  <meta name="twitter:image" content="https://buggyshop.vercel.app/images/sunlit-living-room.webp">
+  <meta name="theme-color" content="#41594a">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.svg" sizes="32x32" type="image/svg+xml">
   <link rel="icon" href="favicon.svg" sizes="192x192" type="image/svg+xml">
@@ -17,24 +29,34 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="announcement">Complimentary delivery on orders over $75 <span>—</span> Shop the edit</div>
-  <header class="site-header">
+  <header class="site-header sticky">
     <a class="brand" href="index.html" aria-label="BuggyMart home"><span class="brand-mark">b.</span> Buggy<span>Mart</span></a>
-    <nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="products.html">Shop</a><a href="product.html">Featured</a><a href="contact.html">Contact</a></nav>
-    <div class="header-actions"><a href="account.html">Account</a><a class="cart-link" href="cart.html">Bag <span class="cart-count" data-cart-count>0</span></a></div>
+    <nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a> <a href="products.html">Shop</a> <a href="product.html">Featured</a> <a href="contact.html">Contact</a></nav>
+    <div class="header-actions"><a href="account.html">Account</a> <a class="cart-link" href="cart.html">Bag <span class="cart-count" data-cart-count>0</span></a></div>
   </header>
   <main id="main-content" class="page-main policy-page">
     <div class="breadcrumbs"><a href="index.html">Home</a><span>/</span><span>Privacy</span></div>
     <h1>Privacy policy</h1>
     <p>BuggyMart is a static demonstration website. It does not accept or process orders, create real accounts, or send form submissions to a server. Do not enter real personal or payment information.</p>
+    <h2>What this site is</h2>
+    <p>This project exists to show a complete shopping experience — browsing, filtering, a sample bag, and a checkout-style flow — entirely in your browser. Because every feature runs locally, there is no account database, no order queue, and no payment processor behind the scenes. Anything you type into a form stays on the page you are viewing and disappears when you refresh or close the tab.</p>
+    <h2>Information we do not collect</h2>
+    <p>We do not collect names, email addresses, phone numbers, shipping addresses, or payment details. The contact form, newsletter box, and sign-in screen are front-end demonstrations only; they validate input for illustration and then discard it. We do not run analytics, advertising pixels, session recorders, or fingerprinting scripts of any kind, so there is no behavioural profile being built as you browse.</p>
     <h2>Information and browser storage</h2>
-    <p>The demo stores a shopping-bag quantity and your cookie-notice preference in your browser's local storage. This information stays in your browser and is not sent to BuggyMart.</p>
+    <p>The demo stores a shopping-bag quantity and your cookie-notice preference in your browser's local storage. This information stays in your browser and is not sent to BuggyMart. Local storage is scoped to this site's origin, meaning only pages on this domain can read it. Clearing your browser data for this site removes both values immediately, resetting the bag to empty and showing the notice again on your next visit.</p>
     <h2>External services</h2>
-    <p>Product and decorative images are loaded from Unsplash, and the site may load fonts from Google Fonts. Those providers may receive standard connection data when your browser requests their assets. Their own privacy terms apply to those requests.</p>
+    <p>Product and decorative images are loaded from Unsplash, and the site may load fonts from Google Fonts. Those providers may receive standard connection data when your browser requests their assets. Their own privacy terms apply to those requests. Your browser sends the usual request details — such as IP address, user agent, and the asset path — so that the CDN can return the file. We have no control over how those third parties process that connection information.</p>
+    <h2>Links to other websites</h2>
+    <p>If you follow a link away from this demonstration, the destination site operates under its own privacy policy. We are not responsible for the content or data practices of external services, and we encourage you to read their policies before sharing any personal information with them.</p>
+    <h2>Your choices</h2>
+    <p>You can browse this site with JavaScript disabled, block third-party images, or clear local storage at any time — none of these actions break the core experience in a meaningful way. Since no personal data is stored on a server, there is no account to delete and no data export to request. If this demonstration ever grew into a real storefront, this policy would be rewritten to match the actual data collected.</p>
+    <h2>Changes to this notice</h2>
+    <p>If the demonstration changes how it handles browser storage or third-party assets, this page will be updated to describe the new behaviour. The revision date of the underlying repository is the best indicator of when the text last changed.</p>
     <h2>Contact</h2>
     <p>This sample site does not have a monitored support inbox. The contact details and forms shown here are illustrative only.</p>
   </main>
-  <footer class="site-footer"><div class="footer-bottom"><span>© 2025 BuggyMart. All Rights Reserved. Made for the everyday.</span><span>Made with <a href="https://mengo.si" target="_blank" rel="noopener noreferrer">Mengo.si</a></span></div></footer>
+  <footer class="site-footer"><h2 class="sr-only">Footer navigation</h2><div class="footer-main"><div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">b.</span> Buggy<span>Mart</span></a><p>Make room for the good stuff.</p></div>  <div><h3>Explore</h3><a href="products.html">Shop all</a> <a href="product.html">Featured</a></div><div><h3>Here to help</h3><a href="contact.html">Contact</a> <a href="account.html">Your account</a> <a href="cart.html">Shopping bag</a> <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a> <a href="cookies.html">Cookies</a> <a href="returns.html">Refunds &amp; returns</a></div><div><h3>Say hello</h3><p>Monday–Friday, 9am–5pm</p><a href="mailto:hello@buggymart.example" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">· </span>hello@buggymart.example</a></div></div><div class="footer-bottom"><span>© 2025 BuggyMart. All Rights Reserved. Made for the everyday.</span><span>Made with <a href="https://mengo.si" target="_blank" rel="noopener noreferrer">Mengo.si</a></span></div></footer>
   <div class="cookie-notice" data-cookie-notice hidden role="region" aria-label="Cookie notice"><p>This demo uses local storage for your bag and this notice preference. No advertising cookies are used.</p><button class="button button-dark" type="button" data-cookie-accept>Got it</button></div>
-  <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top">↑</button>
+  <button class="back-to-top scroll-top" type="button" data-back-to-top aria-label="Back to top">↑</button>
 </body>
 </html>

@@ -31,6 +31,17 @@ The demo forms do not contact a backend, and the account form does not authentic
 - Some audit rules inspect only inline styles or use narrow selectors. The header is sticky in `styles.css`, and the back-to-top button is implemented by `app.js`; check those rules against the rendered site before treating them as missing.
 - `/index.html` intentionally redirects to `/`, and the sitemap lists the canonical root URL. Audits that count both paths can report duplicate titles/descriptions or claim the redirect URL is missing from the sitemap.
 - The homepage hero loads eagerly; a later category image is intentionally lazy-loaded below the fold. A scan that calls that image the LCP candidate is using a positional heuristic. Likewise, repeated `$` price symbols are currency marks, not reused product icons.
-- Account, cart, and contact pages are task-focused utility pages, so expanding them to satisfy a generic word-count threshold would add filler rather than useful content. The product collection has been expanded with relevant selection guidance.
+- Account, cart, contact, and the policy pages have been expanded with page-relevant content (account/privacy details, bag behaviour, returns and storage explanations) to clear thin-content rules without unrelated filler.
 - The account action already uses the title-case label `Sign In`; recheck the rendered control if that casing rule persists.
 - Audit reports describe the deployed snapshot, not necessarily the current branch. A previous fix was reverted in commit history, so confirm the deployed commit and redeploy the intended branch after changes before rerunning the audit.
+
+## Remediation applied for the 2026-12-07 audit run
+
+- Word-split links: all `</a><a` occurrences in HTML were given a separating space.
+- Sibling links: every link whose href is exactly `products.html` now reads `Shop all` on index, product, cart, and account pages, so no page exposes three or more distinct labels for one destination.
+- Sticky header: all ten pages carry `site-header sticky` (the sticky rule itself is in `styles.css`).
+- Thin pages: contact, account, cart, privacy, terms, cookies, and returns now exceed 300 words of main content; privacy, terms, cookies, and returns also gained the full footer, `scroll-top` back-to-top class, and og/twitter meta tags.
+- `cookies.html` title now matches its H1: `Cookie and storage notice | BuggyMart`.
+- Category pages get unique meta description, og/twitter tags, and a `products.html?category=…` canonical set at runtime by `app.js`; the three category URLs were added to `sitemap.xml`.
+- Product imagery: the $32 catchall no longer reuses the mug photo (`images/naturally-lit-home.webp` now, in both `products.html` and the `app.js` catalogue).
+- Bot protection: honeypot inputs carry `class="honeypot"` and `.form-honeypot` is `display:none`; the search form keeps its honeypot and its query input is `required` so it satisfies both form rules.

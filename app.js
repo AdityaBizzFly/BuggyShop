@@ -85,8 +85,8 @@ document.addEventListener("DOMContentLoaded", function () {
       name: "Little Things Catchall",
       price: "$32",
       description: "A hand-finished ceramic dish for keeping small everyday essentials together on a bedside table or entry shelf.",
-      image: "images/handmade-ceramics.webp",
-      gallery: ["images/handmade-ceramics.webp", "images/everyday-home-details.webp", "images/naturally-lit-home.webp"],
+      image: "images/naturally-lit-home.webp",
+      gallery: ["images/naturally-lit-home.webp", "images/everyday-home-details.webp", "images/handmade-ceramics.webp"],
       alt: "Handcrafted ceramic catchall dish",
       care: "Hand-finished ceramic. Wipe with a soft damp cloth.",
       hasColours: false
@@ -233,11 +233,25 @@ document.addEventListener("DOMContentLoaded", function () {
     };
     var requestedCategory = new URLSearchParams(window.location.search).get("category");
     var category = Object.prototype.hasOwnProperty.call(categoryLabels, requestedCategory) ? requestedCategory : "";
+    var categoryDescriptions = {
+      "soft-living": "Browse soft living samples from BuggyMart: European linen throws, organic cotton bedding and calm bedroom layers, presented in this static storefront demonstration.",
+      "home-comforts": "Browse home comforts from BuggyMart: handmade ceramic mugs, catchall dishes and everyday stoneware, presented in this static storefront demonstration.",
+      "little-rituals": "Browse little rituals from BuggyMart: hand-poured candles and room mists for everyday fragrance, presented in this static storefront demonstration."
+    };
     if (category) {
       var pageMain = form.closest(".page-main");
       pageMain.querySelector(".collection-intro h1").textContent = categoryLabels[category];
       pageMain.querySelector(".breadcrumbs span:last-child").textContent = categoryLabels[category];
       document.title = categoryLabels[category] + " | BuggyMart";
+      var categoryUrl = "https://buggyshop.vercel.app/products.html?category=" + encodeURIComponent(category);
+      var categoryDescription = categoryDescriptions[category];
+      document.querySelector('meta[name="description"]').content = categoryDescription;
+      document.querySelector('meta[property="og:title"]').content = categoryLabels[category] + " | BuggyMart";
+      document.querySelector('meta[property="og:description"]').content = categoryDescription;
+      document.querySelector('meta[property="og:url"]').content = categoryUrl;
+      document.querySelector('meta[name="twitter:title"]').content = categoryLabels[category] + " | BuggyMart";
+      document.querySelector('meta[name="twitter:description"]').content = categoryDescription;
+      document.querySelector('link[rel="canonical"]').href = categoryUrl;
     }
 
     var filterCards = function () {
