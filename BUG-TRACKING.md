@@ -25,7 +25,7 @@ The demo forms do not contact a backend, and the account form does not authentic
 
 ## Audit findings that need deployment or backend changes
 
-- Findings for `/.well-known/vercel/security/request-challenge` and intermittent `403` responses come from Vercel's edge security, not a missing file in this static site. Review the Vercel deployment-protection settings if an authorized audit runner is being challenged.
+- `/.well-known/vercel/security/request-challenge` is a Vercel edge endpoint, not a site page, and is not included in `sitemap.xml`. A live check on 2026-12-10 returned `404 NOT_FOUND` for that path while `/` and `/products.html` returned `200 OK`. If an audit run reports `403` for this endpoint, treat the result as ambiguous and withhold page checks; do not report the URL as passing or failing site content rules. If a real page URL returns `403`, compare an ordinary browser visit with the audit-runner response and review Vercel deployment protection only if the runner is being challenged.
 - Vercel controls the `Server` response header and the DNS zone for `buggyshop.vercel.app`; this project cannot remove that header or add a CAA record to the provider-owned domain. Use a custom domain and configure its DNS with the chosen certificate authority if those controls are required.
 - CSRF tokens and server-side bot/rate-limit checks require a backend. The current forms are demonstrations handled in the browser and do not submit data; do not add a fixed hidden token and treat it as protection.
 - Some audit rules inspect only inline styles or use narrow selectors. The header is sticky in `styles.css`, and the back-to-top button is implemented by `app.js`; check those rules against the rendered site before treating them as missing.
